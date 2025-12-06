@@ -1,38 +1,94 @@
-.App {
-  text-align: center;
-}
+/* General Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background: #f4f6f8; color: #333; }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Navbar */
+nav {
+  background-color: #1e3a8a;
+  padding: 15px 30px;
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
   color: white;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+nav a { color: white; text-decoration: none; font-weight: 600; margin-right: 20px; font-size: 16px; transition: 0.3s; }
+nav a:hover { text-decoration: underline; }
+nav button { background-color: #f87171; border: none; color: white; padding: 8px 16px; font-weight: 600; border-radius: 6px; cursor: pointer; transition: 0.3s; }
+nav button:hover { background-color: #dc2626; }
+
+/* Forms */
+form {
+  background: white;
+  max-width: 450px;
+  margin: 30px auto;
+  padding: 30px 35px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+form h2 { text-align: center; color: #1e3a8a; margin-bottom: 25px; font-size: 28px; }
+form input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 18px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: 0.3s;
+}
+form input:focus { border-color: #1e3a8a; outline: none; box-shadow: 0 0 5px rgba(30,58,138,0.3); }
+form button {
+  width: 100%;
+  padding: 12px 0;
+  background-color: #1e3a8a;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+form button:hover { background-color: #16297b; }
+form .google-btn { background-color: #db4437; margin-top: 10px; }
+form .google-btn:hover { background-color: #c1351d; }
+
+/* Dashboard */
+.dashboard { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+.dashboard h2 { text-align: center; color: #1e3a8a; font-size: 32px; margin-bottom: 30px; }
+
+/* Quote Card */
+.quote-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+  transition: 0.3s;
+  position: relative;
+}
+.quote-card:hover { box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+.quote-card p { font-size: 18px; line-height: 1.5; margin-bottom: 12px; }
+.quote-card i { color: #555; font-size: 15px; }
+.quote-card button { padding: 6px 14px; border-radius: 6px; border: none; font-weight: 600; margin-right: 10px; cursor: pointer; font-size: 14px; transition: 0.3s; }
+.quote-card button.edit { background-color: #1e3a8a; color: white; }
+.quote-card button.edit:hover { background-color: #16297b; }
+.quote-card button.delete { background-color: #f87171; color: white; }
+.quote-card button.delete:hover { background-color: #dc2626; }
+
+/* Responsive */
+@media (max-width: 600px) {
+  form, .dashboard { width: 95%; margin: 20px auto; padding: 25px; }
+  nav { flex-direction: column; align-items: flex-start; }
+  nav div { margin-bottom: 10px; }
+  nav a { margin-right: 10px; }
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.error {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  padding: 10px 15px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  text-align: center;
 }
